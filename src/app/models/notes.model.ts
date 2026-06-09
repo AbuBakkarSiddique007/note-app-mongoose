@@ -1,7 +1,8 @@
 import mongoose from "mongoose";
+import INote from "../interfaces/note.interface";
 
 // a. Create Note Schema:
-const noteSchema = new mongoose.Schema({
+const noteSchema = new mongoose.Schema<INote>({
     title: {
         type: String,
         required: true,
@@ -44,4 +45,7 @@ const noteSchema = new mongoose.Schema({
 )
 
 // b. Create a model from the schema:
-export const Note = mongoose.model("Note", noteSchema);
+const Note = mongoose.model("Note", noteSchema);
+
+// c. Export the model:
+export default Note;

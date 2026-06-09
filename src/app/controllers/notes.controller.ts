@@ -1,13 +1,13 @@
 import { Router } from "express";
 import { Request, Response } from "express";
-import { Note } from "../models/notes.model";
+import Note from "../models/notes.model";
 
 
 const notesRoute = Router()
 
 
 // 2. fetch all notes
-notesRoute.get("", async (req: Request, res: Response) => {
+notesRoute.get("/", async (req: Request, res: Response) => {
     try {
         const notes = await Note.find()
 
