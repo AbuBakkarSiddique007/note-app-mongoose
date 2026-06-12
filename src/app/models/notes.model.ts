@@ -45,7 +45,7 @@ const noteSchema = new mongoose.Schema<INote>({
 )
 
 // b. Create a model from the schema:
-const Note = mongoose.model("Note", noteSchema);
+const Note = mongoose.model<INote>("Note", noteSchema);
 
 // c. Export the model:
 export default Note;

@@ -11,7 +11,7 @@ notesRoute.get("/", async (req: Request, res: Response) => {
     try {
         const notes = await Note.find()
 
-        res.status(201).json({
+        res.status(200).json({
             message: "Notes fetched successfully",
             data: notes
         })
@@ -47,7 +47,10 @@ notesRoute.get("/:noteId", async (req: Request, res: Response) => {
 
     } catch (error) {
         console.log(error);
-
+        res.status(500).json({
+            message: "Internal server error",
+            error: error
+        })
     }
 })
 
@@ -82,7 +85,10 @@ notesRoute.post("/create-note", async (req: Request, res: Response) => {
 
     } catch (error) {
         console.log(error);
-
+        res.status(500).json({
+            message: "Note creation failed",
+            error: error
+        })
 
     }
 

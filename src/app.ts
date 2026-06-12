@@ -1,8 +1,6 @@
 import dotenv from "dotenv";
 dotenv.config();
 import express, { Application, Request, Response } from "express";
-import mongoose from "mongoose";
-import { Note } from "./app/models/notes.model";
 import notesRoute from "./app/controllers/notes.controller";
 import userRoutes from "./app/controllers/user.controller";
 
