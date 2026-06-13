@@ -1,4 +1,4 @@
-import mongoose from "mongoose";
+import mongoose, { Schema } from "mongoose";
 import INote from "../interfaces/note.interface";
 
 // a. Create Note Schema:
@@ -35,6 +35,11 @@ const noteSchema = new mongoose.Schema<INote>({
             type: String,
             default: "gray"
         }
+    },
+    user: {
+        type: Schema.Types.ObjectId,
+        ref: "User",
+        required: true
     }
 },
 

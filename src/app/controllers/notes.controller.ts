@@ -9,7 +9,7 @@ const notesRoute = Router()
 // 2. fetch all notes
 notesRoute.get("/", async (req: Request, res: Response) => {
     try {
-        const notes = await Note.find()
+        const notes = await Note.find().populate("user")
 
         res.status(200).json({
             message: "Notes fetched successfully",
@@ -30,7 +30,7 @@ notesRoute.get("/:noteId", async (req: Request, res: Response) => {
     try {
 
         const noteId = req.params.noteId;
-        const note = await Note.findById(noteId);
+        const note = await Note.findById(noteId).populate("user");
         // const note = await Note.findOne({ _id: noteId });
 
         if (!note) {
