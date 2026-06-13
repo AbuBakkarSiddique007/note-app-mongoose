@@ -1,6 +1,6 @@
 import mongoose, { Model } from "mongoose";
 import validator from "validator";
-import { IAddress, IUser, UserInstanceMethod } from "../interfaces/user.interface";
+import { IAddress, IUser, UserInstanceMethod, UserStaticMethods } from "../interfaces/user.interface";
 import * as bcrypt from "bcryptjs";
 
 const addressSchema = new mongoose.Schema<IAddress>({
@@ -17,7 +17,7 @@ const addressSchema = new mongoose.Schema<IAddress>({
     _id: false,
 })
 
-const userSchema = new mongoose.Schema<IUser, Model<IUser>, UserInstanceMethod>({
+const userSchema = new mongoose.Schema<IUser, UserStaticMethods, UserInstanceMethod>({
     firstName: {
         type: String,
         required: [true, "First name is required"],
@@ -83,10 +83,14 @@ userSchema.method("hashPassword", async function (password: string) {
 })
 
 
+userSchema.static("hashPassword", async function (password: string) {
+    const hashedPassword = await bcrypt.hash(password, 10)
+    return hashedPassword;
+})
 
 
 // b. Create a model from the schema:
-const User = mongoose.model<IUser, Model<IUser, {}, UserInstanceMethod>>("User", userSchema);
+const User = mongoose.model<IUser, UserStaticMethods>("User", userSchema);
 
 // c. Export the model:
 export default User;

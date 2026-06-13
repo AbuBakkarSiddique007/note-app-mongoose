@@ -43,15 +43,20 @@ userRoutes.post("/create-user", async (req: Request, res: Response) => {
         // const body = createUserZodSchema.parse(req.body)
         // const user = await User.create(body)
 
-        const body = req.body
+        // 1. Validate the request body using Zod
+        const validatedData = createUserZodSchema.parse(req.body);
 
-        // const password = await bcrypt.hash(body.password, 10)
-        // console.log(password);
+        // 2. Use the static method to hash the password
+        const hashedPassword = await User.hashPassword(validatedData.password);
+
+        // 3. Create the user with the hashed password
+        const user = await User.create({
+            ...validatedData,
+            password: hashedPassword
+        });
 
 
-        const user = new User(body)
-        await user.hashPassword(body.password)
-        await user.save()
+
 
 
         res.status(201).json({

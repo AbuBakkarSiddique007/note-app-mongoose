@@ -1,3 +1,5 @@
+import { Model } from "mongoose"
+
 export interface IAddress {
     city: string,
     street: string,
@@ -16,4 +18,8 @@ export interface IUser {
 
 export interface UserInstanceMethod {
     hashPassword(password: string): Promise<void>
+}
+
+export interface UserStaticMethods extends Model<IUser, {}, UserInstanceMethod> {
+    hashPassword(password: string): Promise<string>
 }
