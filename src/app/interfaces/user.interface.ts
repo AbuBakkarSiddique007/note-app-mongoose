@@ -13,3 +13,7 @@ export interface IUser {
     role: "USER" | "ADMIN" | "SUPER_ADMIN",
     address: IAddress
 }
+
+export interface UserInstanceMethod {
+    hashPassword(password: string): Promise<void>
+}

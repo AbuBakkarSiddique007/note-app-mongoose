@@ -1,3 +1,4 @@
+import * as bcrypt from "bcryptjs";
 import { Request, Response, Router } from "express";
 import User from "../models/user.model";
 import z from "zod";
@@ -39,8 +40,19 @@ userRoutes.post("/create-user", async (req: Request, res: Response) => {
         // })
 
 
-        const body = createUserZodSchema.parse(req.body)
-        const user = await User.create(body)
+        // const body = createUserZodSchema.parse(req.body)
+        // const user = await User.create(body)
+
+        const body = req.body
+
+        // const password = await bcrypt.hash(body.password, 10)
+        // console.log(password);
+
+
+        const user = new User(body)
+        await user.hashPassword(body.password)
+        await user.save()
+
 
         res.status(201).json({
             message: "User created successfully",
